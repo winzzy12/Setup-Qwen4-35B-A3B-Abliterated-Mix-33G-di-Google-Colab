@@ -125,6 +125,28 @@ print("ACCESS GRANTED:", info.id)
 
 Jika muncul `401` atau `403`, periksa apakah token berasal dari akun yang telah diberi akses dan memiliki izin membaca repository.
 
+Login 2 :
+```
+!pip install -U huggingface_hub
+```
+```
+from huggingface_hub import login
+
+login()
+```
+```
+from huggingface_hub import HfApi
+
+api = HfApi()
+
+info = api.model_info(
+    "orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
+)
+
+print("ACCESS GRANTED")
+print("Repository:", info.id)
+```
+
 ---
 
 ## 6. Download model GGUF
