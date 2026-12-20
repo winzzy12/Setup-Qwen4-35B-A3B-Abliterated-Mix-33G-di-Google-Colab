@@ -23,6 +23,10 @@
   -j 4 \
   --target llama-server llama-cli
 ```
+```
+!ls -lh /content/llama.cpp/build/bin/llama-server
+!nvidia-smi
+```
 2.
 ```
 !pip install -q --force-reinstall \
