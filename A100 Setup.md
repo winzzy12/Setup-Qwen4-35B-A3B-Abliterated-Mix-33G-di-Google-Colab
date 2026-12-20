@@ -5,6 +5,24 @@
 
 !pip install -U huggingface_hub
 ```
+```
+%cd /content
+
+!git clone https://github.com/ggml-org/llama.cpp
+%cd /content/llama.cpp
+
+!git checkout b12973
+
+!cmake -B build \
+  -DGGML_CUDA=ON \
+  -DCMAKE_CUDA_ARCHITECTURES=80 \
+  -DCMAKE_BUILD_TYPE=Release
+
+!cmake --build build \
+  --config Release \
+  -j 4 \
+  --target llama-server llama-cli
+```
 2.
 ```
 !pip install -q --force-reinstall \
